@@ -4,7 +4,7 @@
 ![Conference](https://shields.io)
 ![Topic](https://shields.io)
 
-## 📌 Overview
+## Overview
 
 This repository contains the Research & Development (R&D) implementation of **SOIR**, a novel linear regression model tailored for interval-valued symbolic variables. 
 
@@ -64,7 +64,7 @@ predictions = model.predict(X_test_intervals)
 * **Billard, L., & Diday, E. (2006).** *Symbolic Data Analysis: Conceptual Statistics and Data Mining*. John Wiley & Sons.
 * **Souza, R. M. C. R. (2016).** A parametrized approach
 for linear regression of interval data, Knowledge-Based Systems 131, 149-159.
-* **Clemerson O. S. Menezes, Italo A. Carneiro, Lívia M. O. da Silva, Leandro C. Souza, Renata M. C. R. de Souza,** *SOIR: Self-organized Interval Regression*. IXth Workshop on Symbolic Data Analysis (SDA 2023), Paris, France.
+* **Clemerson O. S. Menezes, Italo A. Carneiro, Lívia M. O. da Silva, Leandro C. Souza, Renata M. C. R. de Souza,** *SOIR: Self-organized Interval Regression*[https://sda2018.wixsite.com/sda2023paris]. IXth Workshop on Symbolic Data Analysis (SDA 2023), Paris, France.
 
 ---
 
