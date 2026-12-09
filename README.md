@@ -62,9 +62,9 @@ predictions = model.predict(X_test_intervals)
 ## References
 
 * **Billard, L., & Diday, E. (2006).** *Symbolic Data Analysis: Conceptual Statistics and Data Mining*. John Wiley & Sons.
-* **Souza, R. M. C. R. (2016).** [Inserir título completo da referência de Souza, 2016].
-* **[O. S Menezes], [Clemerson]. (2023).** *SOIR: [Self-organized Interval Regression
-]*. IXth Workshop on Symbolic Data Analysis (SDA 2023), Paris, France.
+* **Souza, R. M. C. R. (2016).** A parametrized approach
+for linear regression of interval data, Knowledge-Based Systems 131, 149-159.
+* **Clemerson O. S. Menezes, Italo A. Carneiro, Lívia M. O. da Silva, Leandro C. Souza, Renata M. C. R. de Souza,** *SOIR: Self-organized Interval Regression*. IXth Workshop on Symbolic Data Analysis (SDA 2023), Paris, France.
 
 ---
 
