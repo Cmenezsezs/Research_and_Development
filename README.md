@@ -17,7 +17,7 @@ Welcome to my Research & Development repository. This space serves as a central 
 
 ### 1. SOIR: Symbolic Interval Linear Regression
 * **Status:** Published (IXth Workshop on Symbolic Data Analysis — SDA 2023, Paris, France)
-* **Directory:** `./soir-interval-regression/` *(ajuste para o nome real da pasta)*
+* **Directory:** `./soir-interval-regression/` 
 * **Overview:** A novel linear regression model designed to perform interval predictions using interval-valued variables as regressors. 
 * **Key Highlights:**
   * Benchmarked on the real-world *Cholesterol-Age* dataset (Billard & Diday, 2006) using the Mean Magnitude of Relative Error (MMRE) metric (Souza, 2016).
