@@ -1,0 +1,46 @@
+{
+  "overall_validation_pass": true,
+  "section_4_7_stability": {
+    "n_points": 40,
+    "n_trials": 300,
+    "all_runs_within_general_bound": true,
+    "alpha_checks": {
+      "m=2": {
+        "computed_alpha": 17.9026,
+        "thesis_ref_alpha": 17.9,
+        "relative_diff": 0.0001,
+        "pass": true
+      },
+      "m=3": {
+        "computed_alpha": 1939.3477,
+        "thesis_ref_alpha": 1900.0,
+        "relative_diff": 0.0207,
+        "pass": true
+      },
+      "m=4": {
+        "computed_alpha": 216654.3964,
+        "thesis_ref_alpha": 220000.0,
+        "relative_diff": 0.0152,
+        "pass": true
+      }
+    },
+    "all_slopes_pass": true,
+    "all_coeff_slopes_linear_pass": true
+  },
+  "theorem_4_5_confluent_approximants": {
+    "all_bounds_hold": true,
+    "all_real": true,
+    "all_hausdorff_exact": true
+  },
+  "theorem_4_2_separated_identifiability": {
+    "example": "f(x) = 3*exp(x) - 2*exp(2x)",
+    "noiseless_weight_hausdorff_error": 4.645173135031655e-13,
+    "noiseless_identifiability_pass": true,
+    "separated_loglog_slope": 0.9899378681424303,
+    "separated_linear_stability_pass": true
+  },
+  "section_4_8_ridge_annihilators": {
+    "all_ridge_annihilations_pass": true,
+    "max_suppression_ratio": 2.4748051792370047e-08
+  }
+}
