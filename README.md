@@ -36,7 +36,7 @@ Welcome to my Research & Development repository. This space serves as a central 
 
 ---
 
-## 🗂️ Repository Organization
+## Repository Organization
 
 Each project folder in this R&D directory follows a standardized structure to ensure scientific reproducibility:
 
@@ -53,7 +53,7 @@ R&D/
 
 ---
 
-## 🛠️ Tech Stack & Tools
+## Tech Stack & Tools
 
 * **Languages:** Python, R *(ajuste conforme o que você utiliza)*
 * **Scientific Computing & ML:** NumPy, SciPy, Pandas, Scikit-learn, Statsmodels
@@ -61,13 +61,13 @@ R&D/
 
 ---
 
-## 🎓 Publications & Academic Contributions
+## Publications & Academic Contributions
 
 * **O. S. Menezes, Clemerson. (2023).** *SOIR: Self Organized Interval Regression*. IXth Workshop on Symbolic Data Analysis (SDA 2023), Paris, France.
 
 ---
 
-## 🤝 Contact & Collaboration
+## Contact & Collaboration
 
 I am always open to discussing research ideas, Symbolic Data Analysis, Machine Learning modeling, and potential academic or industry collaborations.
 
