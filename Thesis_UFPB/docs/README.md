@@ -119,6 +119,63 @@ A dissertação também registra problemas em aberto, incluindo extensões para 
 
 Álgebra comutativa; representação secundária; ideais primos anexados; dualidade de Matlis; co-localização; cohomologia local; redes neurais; identificabilidade; estabilidade; método de Prony.
 
+## Mapeamento Teoria → Código
+
+| Seção / Resultado no Capítulo 4 | Conceito | Implementação |
+| :--- | :--- | :--- |
+| **Seções 4.1, 4.4 e 4.5** | Redes neurais exponenciais rasas $f(x)=\sum_j c_j e^{\langle w_j,x\rangle+b_j}$, polinômios-exponenciais e identificabilidade (Teorema 4.2) | `src/attached_primes_nn/exponential_models.py` |
+| **Seção 4.6.1 (Teorema 4.5 e Corolário 4.6)** | Aproximantes confluentes $f_\eta$ de $m$ neurônios, distância de Hausdorff $d_H=\eta$ e cota inferior minimax $\frac{1}{2}(4e^{-\max(a,0)}\delta)^{1/m}$ | `src/attached_primes_nn/exponential_models.py`, `prony_estimator.py` |
+| **Seção 4.6.2 (Teorema 4.7 e Corolário 4.8)** | Estimador de Prony por mínimos quadrados, matriz de Hankel $A^0$, amplificação $\alpha=\|(A^0)^+\|_2$ e cota superior $(C\delta)^{1/m}$ | `src/attached_primes_nn/prony_estimator.py` |
+| **Seção 4.7 (Ilustração numérica)** | Protocolo $N=40$, $h=1/39$, ruído uniforme em $[-\delta,\delta]$, 300 sorteios, Tabela 1 e inclinações log–log $1/m$ | `benchmarks/run_benchmark.py`, `benchmarks/generate_plots.py` |
+| **Seção 4.8 (Proposição 4.10 e Corolário 4.11)** | Redes *ridge* suaves em $\mathbb{R}^d$ (`sigmoid` e `tanh`) e aniquilação por operadores direcionais $P_w$ | `src/attached_primes_nn/ridge_models.py` |
+
+## Como Executar
+
+```bash
+# 1. Instalar dependências
+pip install -r requirements.txt
+
+# 2. Rodar o benchmark completo (gera data/ e results/*.csv, *.json)
+python3 benchmarks/run_benchmark.py
+
+# 3. Gerar os gráficos de validação (results/figures/*.png)
+python3 benchmarks/generate_plots.py
+
+# 4. Executar a suíte de testes unitários
+python3 -m unittest discover -s tests -v
+```
+
+## Resumo dos Resultados do Benchmark
+
+### 1. Reprodução da Tabela 1 (Seção 4.7, $N=40$, 300 sorteios, seed 42)
+
+Amplificação da matriz de Hankel $\alpha = \|(A^0)^+\|_2$:
+- $m=2$: `17.90` (dissertação: `17.9`)
+- $m=3$: `1.94e3` (dissertação: `1.9e3`)
+- $m=4$: `2.17e5` (dissertação: `2.2e5`)
+
+| $m$ | $\delta$ | $\max \|s' - s\|_2$ (obs.) | $\max \|s' - s\|_2$ (tese) | $\max_i |r_i - 1|$ (obs.) | $\max_i |r_i - 1|$ (tese) | Cota Teorema 4.7 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2 | $10^{-10}$ | $1.24 \times 10^{-9}$ | $1.6 \times 10^{-9}$ | $6.72 \times 10^{-6}$ | $7.6 \times 10^{-6}$ | PASS |
+| 2 | $10^{-6}$ | $1.53 \times 10^{-5}$ | $1.4 \times 10^{-5}$ | $7.60 \times 10^{-4}$ | $7.0 \times 10^{-4}$ | PASS |
+| 3 | $10^{-10}$ | $3.81 \times 10^{-7}$ | $4.4 \times 10^{-7}$ | $1.02 \times 10^{-3}$ | $1.0 \times 10^{-3}$ | PASS |
+| 3 | $10^{-6}$ | $3.99 \times 10^{-3}$ | $4.3 \times 10^{-3}$ | $2.41 \times 10^{-2}$ | $2.7 \times 10^{-2}$ | PASS |
+| 4 | $10^{-12}$ | $9.24 \times 10^{-7}$ | $1.0 \times 10^{-6}$ | $4.22 \times 10^{-3}$ | $4.4 \times 10^{-3}$ | PASS |
+| 4 | $10^{-8}$ | $1.16 \times 10^{-2}$ | $9.7 \times 10^{-3}$ | $5.31 \times 10^{-2}$ | $5.1 \times 10^{-2}$ | PASS |
+
+### 2. Inclinações Log–Log (4 décadas de $\delta$)
+
+| Multiplicidade $m$ | Teórica ($1/m$) | Dissertação | Observada (nós) | Observada (Vieta $\|s'-s\|_2$) |
+| :---: | :---: | :---: | :---: | :---: |
+| 2 | 0.500 | 0.499 | 0.508 | 1.014 |
+| 3 | 0.333 | 0.345 | 0.343 | 1.003 |
+| 4 | 0.250 | 0.258 | 0.271 | 1.010 |
+
+### 3. Outras Validações
+- **Teorema 4.5 (aproximantes confluentes $f_\eta$):** em 100% dos 36 cenários testados ($m\in\{2,3,4\}$, $a\in\{0,0.5\}$, $\eta\in[0.02,1]$), $f_\eta$ é real, $d_H(\{a\}, W(f_\eta)) = \eta$ e $\sup_{x\in[0,1]} |f_\eta(x)-f_0(x)| \le \frac{1}{4}e^{\max(a,0)}\eta^m$.
+- **Teorema 4.2 (nós separados vs. confluentes):** para $f(x) = 3e^x - 2e^{2x}$, a recuperação sem ruído tem erro $< 10^{-11}$ e, sob ruído, apresenta taxa linear $O(\delta)$ (inclinação log–log $\approx 1.00$).
+- **Seção 4.8 (redes *ridge* suaves):** para `sigmoid` e `tanh` ($n=1,2,3$ em $\mathbb{R}^2$), o operador composto $\prod_j (u_j\cdot\nabla)$ com $\langle u_j, w_j\rangle=0$ suprime o sinal com razão RMS $\le 2.5 \times 10^{-8}$ em relação ao controle não ortogonal.
+
 ## Referência bibliográfica
 
 > MENEZES, Clemerson Oliveira da Silva. **Sobre ideais primos anexados de módulos**. 2016. Dissertação (Mestrado em Matemática) — Centro de Ciências Exatas e da Natureza, Universidade Federal da Paraíba, João Pessoa, 2016.
